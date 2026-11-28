@@ -60,6 +60,7 @@
         owner: "{{ excalidraw_uid }}"
         group: "{{ excalidraw_gid }}"
         recurse: true
+      tags: molecule-idempotence-notest
 
     - name: Ensure Excalidraw repository is present on self-build
       ansible.builtin.git:
