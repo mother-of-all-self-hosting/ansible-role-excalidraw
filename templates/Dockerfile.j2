@@ -1,6 +1,7 @@
 {#
 SPDX-FileCopyrightText: 2025, 2026 Suguru Hirahara
 SPDX-FileCopyrightText: 2026 Slavi Pantaleev
+SPDX-FileCopyrightText: 2026 The Excalidraw project contributors
 
 SPDX-License-Identifier: AGPL-3.0-or-later
 #}
@@ -12,19 +13,26 @@ WORKDIR /opt/node_app
 # Copy the application source code
 COPY . .
 
-{#
-  yarn is not shipped with Node 26 (see: https://github.com/nodejs/snap/issues/88),
-  so corepack is installed here to make yarn available.
-#}
 RUN npm install -g corepack
 
-RUN --mount=type=cache,target=/root/.cache/yarn \
-    yarn --network-timeout 600000
+# pnpm is provided by corepack, at the version pinned by "packageManager" in
+# package.json
+ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+RUN corepack enable
+
+# do not ignore optional dependencies:
+# Error: Cannot find module @rollup/rollup-linux-x64-gnu
+#
+# the pnpm store lives in a cache mount, so packages are copied (not linked)
+# into node_modules
+RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store \
+    npm_config_target_arch=${TARGETARCH} pnpm install --frozen-lockfile \
+    --store-dir /pnpm/store --package-import-method copy \
+    --config.fetch-timeout=600000
 
 ARG NODE_ENV=production
 
-# Build the application
-RUN npm_config_target_arch=${TARGETARCH} yarn build:app:docker
+RUN npm_config_target_arch=${TARGETARCH} pnpm build:app:docker
 
 {#
   Excalidraw's own Dockerfile finishes with nginx, which needs to start as root.
