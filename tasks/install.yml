@@ -113,16 +113,6 @@
           so this role can no longer point the build at `excalidraw_room_hostname`.
           Please report this to https://github.com/mother-of-all-self-hosting/ansible-role-excalidraw/issues
 
-    # `rebuild: never` means "build only if this image name does not exist yet". The image name is
-    # derived from a git ref (`master` by default) rather than from a version, so it stays the same
-    # while what it should contain changes. Everything that can change the contents is therefore
-    # listed here explicitly.
-    #
-    # This used to read `... if a != b | bool else ...`, in which `| bool` binds to `b` alone. The
-    # comparison was really `<a git sha, or None on the first run> != False`, which is true every
-    # time, so the image was rebuilt and reported as changed on every run - which in turn made
-    # `excalidraw_restart_necessary` true and restarted Excalidraw on every playbook run.
-    #
     # `excalidraw_git_pull_results.changed` cannot be used in its place: this role writes its own
     # Dockerfile and .dockerignore over the ones upstream ships, so the checkout always has local
     # modifications, and `ansible.builtin.git` reports itself as changed whenever it discards any.
