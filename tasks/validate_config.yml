@@ -1,5 +1,5 @@
 # SPDX-FileCopyrightText: 2023 Slavi Pantaleev
-# SPDX-FileCopyrightText: 2025 Suguru Hirahara
+# SPDX-FileCopyrightText: 2025, 2026 Suguru Hirahara
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
@@ -22,6 +22,12 @@
   with_items:
     - excalidraw_uid
     - excalidraw_gid
+
+- name: Fail if Excalidraw architecture is not supported
+  ansible.builtin.fail:
+    msg: >-
+      Your configuration specifies a CPU architecture (`{{ excalidraw_architecture }}`) which is not currently supported.
+  when: "excalidraw_architecture not in ['amd64', 'arm64']"
 
 - name: Fail if logging level of Static Web Server for Excalidraw is invalid
   ansible.builtin.fail:

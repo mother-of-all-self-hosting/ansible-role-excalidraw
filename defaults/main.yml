@@ -1,8 +1,8 @@
-# SPDX-FileCopyrightText: 2023 - 2024 Nikita Chernyi
-# SPDX-FileCopyrightText: 2023 - 2025 Slavi Pantaleev
+# SPDX-FileCopyrightText: 2023, 2024 Nikita Chernyi
+# SPDX-FileCopyrightText: 2023-2025 Slavi Pantaleev
 # SPDX-FileCopyrightText: 2024 Sergio Durigan Junior
 # SPDX-FileCopyrightText: 2025 MASH project contributors
-# SPDX-FileCopyrightText: 2025 Suguru Hirahara
+# SPDX-FileCopyrightText: 2025, 2026 Suguru Hirahara
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
@@ -17,6 +17,8 @@ excalidraw_base_path: "/{{ excalidraw_identifier }}"
 # Excalidraw publishes no versioned releases.
 # There is deliberately no `# renovate:` annotation here: there is nothing for Renovate to track.
 excalidraw_version: latest
+
+excalidraw_architecture: amd64
 
 excalidraw_uid: ""
 excalidraw_gid: ""
